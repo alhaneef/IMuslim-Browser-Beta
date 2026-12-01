@@ -19,7 +19,7 @@ Bismillah Ar-Rahman Ar-Raheem. Ash-hadu an laa ilaaha illa-Llah wahdaHu laa shar
 | Chromium stable generation | 158.x (2-week cadence from Chrome 153, Sep 2026) | chromereleases.googleblog.com; MicrosoftEdge/WebView2Announcements issue 137 |
 | Tauri stable line | 2.x (CLI 2.13.0, tauri-build 2.7.6) | npm registry (npm view), crates.io, 2026-12-01 |
 | Tauri Android floor | Android 7.0 (SDK 24) | v2.tauri.app/distribute/google-play |
-| npm stack versions | vite 8.4.0, svelte 5.59.2, tailwindcss 4.3.5, typescript 7.0.2 | npm registry (npm view), 2026-12-01 |
+| npm stack versions | vite 8.4.0, svelte 5.59.2, tailwindcss 4.3.5, typescript 6.0.3 (7.0.2 latest but rejected by svelte-check peer range) | npm registry (npm view), 2026-12-01 |
 
 ## 3. Islamic Datasets (filled per dataset at integration time)
 

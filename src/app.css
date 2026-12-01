@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens - docs/UI_UX_DESIGN_STANDARD.md Section 3. Values are the
+   binding palette; themes swap the variables, utilities reference them. */
+@theme {
+  --color-surface-0: #ffffff;
+  --color-surface-1: #f7f8fa;
+  --color-surface-2: #eff1f4;
+  --color-line-1: #e4e7ec;
+  --color-ink-1: #0e1116;
+  --color-ink-2: #4b5563;
+  --color-ink-3: #8b93a1;
+  --color-accent: #0e7a5f;
+  --color-accent-strong: #0c6b53;
+  --color-accent-soft: #e7f3ef;
+  --color-danger: #b3261e;
+  --color-warning: #8a5a00;
+  --color-info: #155e9c;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Segoe UI Arabic', 'Geeza Pro', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+
+.dark {
+  --color-surface-0: #0f1115;
+  --color-surface-1: #171a21;
+  --color-surface-2: #1f242e;
+  --color-line-1: #2a303c;
+  --color-ink-1: #e9ecf2;
+  --color-ink-2: #9aa3b2;
+  --color-ink-3: #6b7484;
+  --color-accent: #2fa37f;
+  --color-accent-strong: #37b48d;
+  --color-accent-soft: #17352b;
+  --color-danger: #e2574c;
+  --color-warning: #d19a2f;
+  --color-info: #4c9fd8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  html[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+  body {
+    @apply bg-surface-0 text-ink-1 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

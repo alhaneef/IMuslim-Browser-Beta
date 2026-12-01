@@ -1,0 +1,61 @@
+<script lang="ts">
+  import type { Component } from 'svelte';
+  import Dashboard from './lib/apps/dashboard/Dashboard.svelte';
+  import Icon, { type IconName } from './lib/ui/Icon.svelte';
+  import Settings from './lib/apps/settings/Settings.svelte';
+  import { currentRoute, navigate, onRouteChange, type RouteId } from './lib/core/router';
+  import { t, type TranslationKey } from './lib/i18n/index.svelte';
+
+  let route = $state<RouteId>(currentRoute());
+
+  $effect(() => {
+    const unsubscribe = onRouteChange(() => {
+      route = currentRoute();
+    });
+    return unsubscribe;
+  });
+
+  const PAGES: Partial<Record<RouteId, Component>> = {
+    dashboard: Dashboard,
+    settings: Settings
+  };
+
+  const NAV: Array<{ id: RouteId; icon: IconName; label: TranslationKey }> = [
+    { id: 'dashboard', icon: 'dashboard', label: 'nav.dashboard' },
+    { id: 'settings', icon: 'settings', label: 'nav.settings' }
+  ];
+
+  const Page = $derived(PAGES[route] ?? Dashboard);
+</script>
+
+<div class="flex min-h-screen bg-surface-0 text-ink-1">
+  <nav
+    aria-label="Primary"
+    class="flex w-14 shrink-0 flex-col items-center gap-1 border-e border-line-1 bg-surface-1 py-3"
+  >
+    <div
+      class="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-accent text-sm font-semibold text-white"
+      aria-label={t('app.name')}
+    >
+      IM
+    </div>
+    {#each NAV as item (item.id)}
+      <button
+        type="button"
+        onclick={() => navigate(item.id)}
+        aria-current={route === item.id ? 'page' : undefined}
+        aria-label={t(item.label)}
+        title={t(item.label)}
+        class="grid h-10 w-10 place-items-center rounded-lg transition-colors duration-150
+          {route === item.id
+            ? 'bg-accent-soft text-accent'
+            : 'text-ink-2 hover:bg-surface-2 hover:text-ink-1'}"
+      >
+        <Icon name={item.icon} />
+      </button>
+    {/each}
+  </nav>
+  <main class="min-w-0 flex-1">
+    <Page />
+  </main>
+</div>

@@ -16,7 +16,7 @@ Bismillah Ar-Rahman Ar-Raheem. Ash-hadu an laa ilaaha illa-Llah wahdaHu laa shar
 | UI framework | Svelte 5 (runes) | 5.59.2 | npm registry, 2026-12-01 |
 | Bundler | Vite | 8.4.0 | npm registry, 2026-12-01 |
 | Styling | Tailwind CSS | 4.3.5 | npm registry, 2026-12-01 |
-| Language | TypeScript | 7.0.2 | npm registry, 2026-12-01 |
+| Language | TypeScript | 6.0.3 (latest line supported by the svelte-check 4.7.9 toolchain; TypeScript 7.0.2 is current but not yet accepted by the type-checking tooling) | npm registry, 2026-12-01; npm ERESOLVE peer check |
 | Unit tests | Vitest | Current 3.x line | npm registry, pinned at scaffold |
 
 Rationale: the native core must be small and memory-lean (Rust), the UI must compile to minimal JavaScript (Svelte), and the engines must come from the platform (Tauri 2 system-webview model) so the product is genuinely multi-engine and lightweight instead of shipping a full bundled Chromium. This directly serves the 1 GB-RAM goal in `docs/SPECIFICATIONS.md` Section 14.
