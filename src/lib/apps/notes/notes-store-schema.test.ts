@@ -13,12 +13,21 @@ describe('notes normalization', () => {
         { id: 'a', title: 'Keep', body: 'body' },
         { id: '', title: 'No id' },
         { id: 'b', title: '', body: '' },
+        // an over-long id cannot be trusted as identity: the entry is dropped
         { id: 'c'.repeat(100), title: 'x'.repeat(500), body: 'y'.repeat(200000), notebook: 'n'.repeat(200), tags: Array.from({ length: 30 }, (_, i) => `t${i}`) }
       ]
     });
-    expect(state.notes).toHaveLength(2);
-    const bounded = state.notes[1]!;
-    expect(bounded.id).toHaveLength(64);
+    expect(state.notes).toHaveLength(1);
+    const bounded = state.notes[0]!;
+    expect(bounded.id).toBe('a');
+  });
+
+  it('bounds fields on a valid oversized note', () => {
+    const state = normalizeNotes({
+      notes: [{ id: 'b'.repeat(40), title: 'x'.repeat(500), body: 'y'.repeat(200000), notebook: 'n'.repeat(200), tags: Array.from({ length: 30 }, (_, i) => `t${i}`) }]
+    });
+    expect(state.notes).toHaveLength(1);
+    const bounded = state.notes[0]!;
     expect(bounded.title).toHaveLength(200);
     expect(bounded.body).toHaveLength(100000);
     expect(bounded.notebook).toHaveLength(60);
