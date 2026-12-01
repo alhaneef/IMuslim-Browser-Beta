@@ -25,6 +25,7 @@
   const APPS: Array<{ id: RouteId; icon: IconName; label: Parameters<typeof t>[0] }> = [
     { id: 'quran', icon: 'quran', label: 'nav.quran' },
     { id: 'hadith', icon: 'hadith', label: 'nav.hadith' },
+    { id: 'salah', icon: 'salah', label: 'nav.salah' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 </script>
