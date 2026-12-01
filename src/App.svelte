@@ -6,6 +6,7 @@
   import Notes from './lib/apps/notes/Notes.svelte';
   import Projects from './lib/apps/projects/Projects.svelte';
   import Quran from './lib/apps/quran/Quran.svelte';
+  import Khatm from './lib/apps/khatm/Khatm.svelte';
   import Adhkar from './lib/apps/adhkar/Adhkar.svelte';
   import ReminderModal from './lib/apps/adhkar/ReminderModal.svelte';
   import { startReminders } from './lib/apps/adhkar/reminder.svelte';
@@ -33,6 +34,7 @@
     hadith: Hadith,
     adhkar: Adhkar,
     salah: Salah,
+    khatm: Khatm,
     projects: Projects,
     todos: Todos,
     notes: Notes,
@@ -46,6 +48,7 @@
     { id: 'hadith', icon: 'hadith', label: 'nav.hadith' },
     { id: 'adhkar', icon: 'adhkar', label: 'nav.adhkar' },
     { id: 'salah', icon: 'salah', label: 'nav.salah' },
+    { id: 'khatm', icon: 'khatm', label: 'nav.khatm' },
     { id: 'projects', icon: 'projects', label: 'nav.projects' },
     { id: 'todos', icon: 'khatm', label: 'nav.todos' },
     { id: 'notes', icon: 'notes', label: 'nav.notes' },

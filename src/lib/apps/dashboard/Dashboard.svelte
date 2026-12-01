@@ -8,6 +8,7 @@
   import HadithWidget from './widgets/HadithWidget.svelte';
   import DhikrWidget from './widgets/DhikrWidget.svelte';
   import SalahCountdownWidget from './widgets/SalahCountdownWidget.svelte';
+  import KhatmWidget from './widgets/KhatmWidget.svelte';
 
   const now = $state(new Date());
 
@@ -54,6 +55,13 @@
       </p>
     </section>
     <SalahCountdownWidget />
+  </div>
+
+  <!-- Khatm/Azm: dashboard-top position per SPEC Section 11.1 -->
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-3">
+    <div class="md:col-span-1">
+      <KhatmWidget />
+    </div>
   </div>
 
   <!-- Sacred content row -->
