@@ -100,6 +100,11 @@ export const en = {
   'khatm.debtFirstDesc': 'Pause new-tab and window assignments until the debt is cleared; morning and evening sessions continue.',
   'khatm.azmNewTab': 'Azm assignment for this tab',
 
+  'settings.data': 'Your data',
+  'settings.export': 'Export all data (JSON)',
+  'settings.exportDesc': 'Download every setting, note, task, todo, bookmark, and Khatm record as a single JSON file. Nothing leaves your device.',
+  'a11y.skip': 'Skip to content',
+
   'dashboard.title': 'Dashboard',
   'dashboard.today': 'Today',
   'dashboard.launcher': 'Applications',

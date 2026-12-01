@@ -60,8 +60,25 @@
     return startReminders();
   });
 
+  // Accessibility: move focus to the content area on every route change
+  // (WCAG 2.2 focus visibility, SPEC Section 16.1).
+  $effect(() => {
+    route;
+    if (typeof document !== 'undefined') {
+      const main = document.getElementById('app-main');
+      main?.focus({ preventScroll: true });
+    }
+  });
+
   const Page = $derived(PAGES[route] ?? Dashboard);
 </script>
+
+<a
+  href="#app-main"
+  class="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+>
+  {t('a11y.skip')}
+</a>
 
 <div class="flex min-h-screen bg-surface-0 text-ink-1">
   <nav
@@ -90,7 +107,7 @@
       </button>
     {/each}
   </nav>
-  <main class="min-w-0 flex-1">
+  <main id="app-main" tabindex="-1" class="min-w-0 flex-1 outline-none">
     <Page />
   </main>
 </div>

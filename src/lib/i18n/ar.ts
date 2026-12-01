@@ -102,6 +102,11 @@ export const ar: Record<TranslationKey, string> = {
   'khatm.debtFirstDesc': 'إيقاف واجبات التبويب والنوافذ الجديدة حتى تسدد العزمة؛ وتستمر جلسات الصباح والمساء.',
   'khatm.azmNewTab': 'واجمة هذا التبويب من العزمة',
 
+  'settings.data': 'بياناتك',
+  'settings.export': 'تصدير كل البيانات (JSON)',
+  'settings.exportDesc': 'نزّل كل إعداد وملاحظة ومهمة وعلامة مرجعية وسجل ختمة في ملف JSON واحد. لا شيء يترك جهازك.',
+  'a11y.skip': 'تخطَّ إلى المحتوى',
+
   'dashboard.title': 'لوحة اليوم',
   'dashboard.today': 'اليوم',
   'dashboard.launcher': 'التطبيقات',
