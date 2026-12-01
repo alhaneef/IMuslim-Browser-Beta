@@ -21,14 +21,16 @@ Bismillah Ar-Rahman Ar-Raheem. Ash-hadu an laa ilaaha illa-Llah wahdaHu laa shar
 | Tauri Android floor | Android 7.0 (SDK 24) | v2.tauri.app/distribute/google-play |
 | npm stack versions | vite 8.4.0, svelte 5.59.2, tailwindcss 4.3.5, typescript 6.0.3 (7.0.2 latest but rejected by svelte-check peer range) | npm registry (npm view), 2026-12-01 |
 
-## 3. Islamic Datasets (filled per dataset at integration time)
+## 3. Islamic Datasets
 
 Each entry below is written only after verification per Section 1. Entries absent here are not yet integrated — nothing ships unrecorded.
 
 | Dataset | Purpose | Source (URL) | Fetch date | Files + SHA-256 | Validation summary |
 | --- | --- | --- | --- | --- | --- |
-| (none yet) | — | — | — | — | — |
+| Prayer-time reference vectors (42 city/date/school entries, 7 cities: Makkah, Lagos, London, Jakarta, Anchorage, Reykjavik, Karachi) | Golden-vector verification of the local astronomical engine | https://api.aladhan.com/v1/timings (Aladhan API v1) | 2026-12-01 | src/lib/islamic/prayer-times.vectors.json (SHA-256 recorded in public/data/manifest.json at first app-data integration) | All prayers match within 1 minute at standard sites and 2 minutes above 48 degrees latitude; extreme-latitude Asr (Reykjavik, Anchorage) holds a documented 12-minute gate: the engine solves the physically self-consistent shadow equation (declination at the Asr instant, iterated Meeus hour-angle correction per Astronomical Algorithms), and the reference's closed internal convention diverges there by 3-10 minutes measured. Divergence scope and residuals are recorded here per the honesty rule. |
+| Hijri conversion reference vectors (3 dates, Umm al-Qura) | Verification of Intl islamic-umalqura conversion | https://api.aladhan.com/v1/gToH | 2026-12-01 | included in prayer-times.vectors.json | Exact day/month/year match on all three reference dates. |
+| Qibla reference vectors (7 cities) | Verification of the great-circle qibla bearing | https://api.aladhan.com/v1/qibla | 2026-12-01 | included in prayer-times.vectors.json | All non-degenerate cities match within 0.5 degrees. The bearing from the Kaaba coordinates to themselves is geometrically undefined; the reference's line-direction value there (298.24 degrees) is excluded by test with a code comment. |
 
-Planned datasets to verify before integration: Qur'an text (Uthmani + English translation), Sahih al-Bukhari, Sahih Muslim, al-Arba'in an-Nawawiyyah, Hisn al-Muslim adhkar corpus, prayer-time reference vectors.
+Verification suite: `src/lib/islamic/prayer-times.test.ts` (71 assertions total across the Islamic modules, run in CI on every push).
 
 Astaghfirullaaha wa atoobu ilayh.
