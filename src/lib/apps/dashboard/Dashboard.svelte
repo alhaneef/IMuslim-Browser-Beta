@@ -23,6 +23,7 @@
   const weekdayLine = $derived(toHijri(now, settings.locale).weekdayName);
 
   const APPS: Array<{ id: RouteId; icon: IconName; label: Parameters<typeof t>[0] }> = [
+    { id: 'quran', icon: 'quran', label: 'nav.quran' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 </script>

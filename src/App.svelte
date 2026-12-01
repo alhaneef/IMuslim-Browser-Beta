@@ -2,6 +2,7 @@
   import type { Component } from 'svelte';
   import Dashboard from './lib/apps/dashboard/Dashboard.svelte';
   import Icon, { type IconName } from './lib/ui/Icon.svelte';
+  import Quran from './lib/apps/quran/Quran.svelte';
   import Settings from './lib/apps/settings/Settings.svelte';
   import { currentRoute, navigate, onRouteChange, type RouteId } from './lib/core/router';
   import { t, type TranslationKey } from './lib/i18n/index.svelte';
@@ -17,11 +18,13 @@
 
   const PAGES: Partial<Record<RouteId, Component>> = {
     dashboard: Dashboard,
+    quran: Quran,
     settings: Settings
   };
 
   const NAV: Array<{ id: RouteId; icon: IconName; label: TranslationKey }> = [
     { id: 'dashboard', icon: 'dashboard', label: 'nav.dashboard' },
+    { id: 'quran', icon: 'quran', label: 'nav.quran' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 
