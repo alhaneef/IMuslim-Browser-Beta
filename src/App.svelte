@@ -4,9 +4,13 @@
   import Hadith from './lib/apps/hadith/Hadith.svelte';
   import Icon, { type IconName } from './lib/ui/Icon.svelte';
   import Quran from './lib/apps/quran/Quran.svelte';
+  import Adhkar from './lib/apps/adhkar/Adhkar.svelte';
+  import ReminderModal from './lib/apps/adhkar/ReminderModal.svelte';
+  import { startReminders } from './lib/apps/adhkar/reminder.svelte';
   import Salah from './lib/apps/salah/Salah.svelte';
   import SalahMode from './lib/apps/salah/SalahMode.svelte';
   import Settings from './lib/apps/settings/Settings.svelte';
+  import Toaster from './lib/ui/Toaster.svelte';
   import { currentRoute, navigate, onRouteChange, type RouteId } from './lib/core/router';
   import { t, type TranslationKey } from './lib/i18n/index.svelte';
 
@@ -23,6 +27,7 @@
     dashboard: Dashboard,
     quran: Quran,
     hadith: Hadith,
+    adhkar: Adhkar,
     salah: Salah,
     settings: Settings
   };
@@ -31,9 +36,14 @@
     { id: 'dashboard', icon: 'dashboard', label: 'nav.dashboard' },
     { id: 'quran', icon: 'quran', label: 'nav.quran' },
     { id: 'hadith', icon: 'hadith', label: 'nav.hadith' },
+    { id: 'adhkar', icon: 'adhkar', label: 'nav.adhkar' },
     { id: 'salah', icon: 'salah', label: 'nav.salah' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
+
+  $effect(() => {
+    return startReminders();
+  });
 
   const Page = $derived(PAGES[route] ?? Dashboard);
 </script>
@@ -69,4 +79,6 @@
     <Page />
   </main>
 </div>
+<Toaster />
+<ReminderModal />
 <SalahMode />
