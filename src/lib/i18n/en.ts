@@ -52,6 +52,11 @@ export const en = {
   'quran.ayahs': 'ayahs',
   'quran.backToList': 'All surahs',
 
+  'hadith.search': 'Search hadith text',
+  'hadith.collection': 'Collection',
+  'hadith.grades': 'Grading',
+  'hadith.loadMore': 'Show more',
+
   'settings.title': 'Settings',
   'settings.appearance': 'Appearance',
   'settings.theme': 'Theme',

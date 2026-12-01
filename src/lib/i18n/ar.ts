@@ -53,6 +53,11 @@ export const ar: Record<TranslationKey, string> = {
   'quran.ayahs': 'آية',
   'quran.backToList': 'كل السور',
 
+  'hadith.search': 'ابحث في نص الأحاديث',
+  'hadith.collection': 'المجموعة',
+  'hadith.grades': 'التخريج',
+  'hadith.loadMore': 'أظهر المزيد',
+
   'settings.title': 'الإعدادات',
   'settings.appearance': 'المظهر',
   'settings.theme': 'الوضع',
