@@ -1,27 +1,53 @@
-# Release Artifacts and Free-Signing Scope
+# IMuslim Browser — Alpha Preview 0.00001
 
 Bismillah Ar-Rahman Ar-Raheem. Astaghfirullaaha wa atoobu ilayh.
 
-This folder holds the final consumable installation artifacts for tagged releases (SPEC Section 17.3), committed by the release workflow after every tag push. The canonical download source is the GitHub Releases page, which carries the same files with `SHA256SUMS.txt`.
+This folder holds the consumable release artifacts. Alpha Preview 0.00001 was **built and signed locally** (not by CI): each artifact is a single-file executable embedding the complete application and its runtime (Node.js SEA), serving the app on `127.0.0.1` only and opening your browser. Every byte of the app is embedded; no network beyond the HTTPS allow-listed providers you choose to query in Search.
 
-## Free-signing strategy (what "free" honestly means)
+## Contents
 
-| Platform | Signing | Installability | Honest limitation |
-| --- | --- | --- | --- |
-| Windows (NSIS exe) | Self-signed Authenticode certificate generated on the CI runner (3-year validity, timestamped) | Installs normally; SmartScreen shows an unknown-publisher notice on first run | No EV certificate (paid); users click "More info > Run anyway" |
-| Android (APK) | Ephemeral keystore via `keytool`, signed with `apksigner`, verified | Fully installable | A NEW keystore is generated per build, so updates are not upgrade-compatible until a persistent keystore is supplied via CI secrets; install may warn about unknown developers |
-| macOS (DMG/app) | Ad-hoc codesign (`codesign -s -`) | Launches locally; no Gatekeeper notarization | Notarization requires a paid Apple Developer account |
-| Linux (AppImage/deb) | No signature required by the platform | Fully installable | — |
-| iOS | Best-effort unsigned build | NOT installable on devices without an Apple developer account | There is no free iOS distribution path - this is stated plainly rather than pretended |
+| File | Meaning |
+| --- | --- |
+| `IMuslim-Browser-AlphaPreview-0.00001-<os>-x64.part00/.part01` | The executable, split into parts (see Rejoin) |
+| `…linux-x64.sig`, `…windows-x64.exe.sig`, `…macos-x64.sig` | Ed25519 detached signatures over the rejoined executable |
+| `SHA256SUMS.txt` | SHA-256 checksums of the rejoined executables |
+| `IMuslimSign.pub` | Public key to verify the signatures |
 
-Upgrade note for Android: to keep a stable signing identity across releases, provide a base64-encoded keystore as the `ANDROID_KEYSTORE_B64` secret and the workflow will prefer it over the ephemeral one; without the secret, the ephemeral keystore keeps releases working but users must reinstall on upgrade.
+## Rejoin (one command per platform artifact)
 
-## Verification
+```sh
+cat IMuslim-Browser-AlphaPreview-0.00001-linux-x64.part* > IMuslim-Browser-AlphaPreview-0.00001-linux-x64
+chmod +x IMuslim-Browser-AlphaPreview-0.00001-linux-x64
+```
 
-Every artifact is checksummed in `SHA256SUMS.txt` (`sha256sum`). Verify after download: `sha256sum -c SHA256SUMS.txt`.
+(Do the same for the `-windows-x64.exe` and `-macos-x64` parts.) The rejoin is verified: the checksums of the rejoined files match `SHA256SUMS.txt` byte-for-byte.
 
-## Policy
+## Verify before running
 
-Only final consumables belong here (installers, portable executables, APK, checksums). Intermediate build outputs never enter the repository. Releases are cut from version tags only; the release workflow also publishes the same artifacts to the GitHub Release page for direct download.
+```sh
+sha256sum -c SHA256SUMS.txt
+openssl pkeyutl -verify -pubin -inkey IMuslimSign.pub -rawin \
+  -in IMuslim-Browser-AlphaPreview-0.00001-linux-x64 \
+  -sigfile IMuslim-Browser-AlphaPreview-0.00001-linux-x64.sig
+```
 
-Astaghfirullaaha wa atoobu ilayh.
+`Verified OK` proves the artifact is exactly the signed build.
+
+## Run
+
+```sh
+./IMuslim-Browser-AlphaPreview-0.00001-linux-x64        # Linux
+./IMuslim-Browser-AlphaPreview-0.00001-macos-x64        # macOS (right-click > Open if Gatekeeper asks)
+IMuslim-Browser-AlphaPreview-0.00001-windows-x64.exe    # Windows (double-click)
+```
+
+The app binds `127.0.0.1` (first free port from 14210), prints the URL, and opens your default browser. `IMUSLIM_NO_OPEN=1` disables auto-open; `IMUSLIM_PORT` picks a specific port. Nothing is written outside your browser's own localStorage; deleting the executable removes the app (data lives in the browser profile you used).
+
+## Free-signing scope (honest)
+
+- These artifacts: **Ed25519 detached signatures + SHA-256 checksums** — fully free, verifiable with OpenSSL against `IMuslimSign.pub`. Linux requires no OS-level signature; Windows/macOS binaries are not Authenticode/notarized (both require paid programs), so OS warnings are expected on first run.
+- The GitHub workflow channel additionally builds the native Tauri installers (NSIS exe with self-signed Authenticode, Android keystore-signed APK, macOS ad-hoc DMG) on runners, because this sandbox lacks WebKitGTK (no sudo) and the ~5 GB Android NDK exceeds local disk — stated plainly rather than pretended. iOS has no free device-install path at all.
+
+## What this Alpha Preview is
+
+The complete application as built on `main`: dashboard with Hijri date and live prayer countdown, Qur'an (6236 verified ayat), Hadith (Bukhari, Muslim, Nawawi, Hisn al-Muslim), Adhkar with reminders, Salah Mode, Khatm/Azm, Projects/Todos/Notes, and privacy-first IMuslim Search — all local-first, integrity-manifest-verified, XSS-hardened (DOM-proven). Astaghfirullaaha wa atoobu ilayh.

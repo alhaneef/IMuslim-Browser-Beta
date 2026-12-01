@@ -1,0 +1,3 @@
+b693bf19f456457cc230448475852dea419d876ed5a6a415c99e2533136a0815  IMuslim-Browser-AlphaPreview-0.00001-linux-x64
+ae9b3d2fe408c8eb13cb86c35f9e3a1ce29118b9a8cf80bfa5a82b7092f3f45f  IMuslim-Browser-AlphaPreview-0.00001-macos-x64
+248f5c542391240373504a50b92403572b353ddbb9633e41e99c5754f1cdbee7  IMuslim-Browser-AlphaPreview-0.00001-windows-x64.exe
