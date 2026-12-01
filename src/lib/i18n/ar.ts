@@ -206,6 +206,33 @@ export const ar: Record<TranslationKey, string> = {
     'متصفح خفيف مبني للمسلمين، فيه القرآن الكريم والحديث الشريف والأذكار ومواقيت الصلاة وختمة القرآن وأدوات الإنتاجية.',
   'settings.about.protocol': 'بروتوكول العمل الأساسي',
 
+  'nav.more': 'المزيد',
+
+  'onboarding.title': 'بسم الله — مرحباً بك في متصفح أي‌مسلم',
+  'onboarding.welcome.body':
+    'رفيق إسلامي يحفظ خصوصيتك: القرآن الكريم والحديث الشريف والأذكار ومواقيت الصلاة وختمة القرآن ومشاريعك — وكل ذلك يبقى على جهازك.',
+  'onboarding.step': 'خطوة',
+  'onboarding.of': 'من',
+  'onboarding.back': 'رجوع',
+  'onboarding.next': 'التالي',
+  'onboarding.skip': 'تخطي الإعداد',
+  'onboarding.begin': 'بسم الله — لنبدأ',
+  'onboarding.language.title': 'اللغة والمظهر',
+  'onboarding.language.hint': 'اختر لغة التطبيق ومظهره. يمكنك تغييرهما في أي وقت من الإعدادات.',
+  'onboarding.location.title': 'موقع الصلاة',
+  'onboarding.location.hint':
+    'تُحسب مواقيت الصلاة حسب موقعك. اختر مدينة أو أدخل الإحداثيات يدوياً. يمكنك التغيير لاحقاً من الإعدادات.',
+  'onboarding.location.custom': 'إحداثيات مخصصة',
+  'onboarding.location.label': 'اسم المدينة',
+  'onboarding.location.lat': 'خط العرض (-90 إلى 90)',
+  'onboarding.location.lon': 'خط الطول (-180 إلى 180)',
+  'onboarding.location.utc': 'فرق التوقيت عن التوقيت العالمي (ساعات)',
+  'onboarding.location.invalid':
+    'أدخل خط عرض وطول صحيحين، أو اتركهما فارغين ليبقى الموقع الافتراضي (مكة المكرمة).',
+  'settings.onboarding': 'الإعداد الأول',
+  'onboarding.replay': 'إعادة جولة الترحيب',
+  'onboarding.replay.desc': 'عرض جولة الترحيب من ثلاث خطوات مجدداً (اللغة والمظهر وموقع الصلاة).',
+
   'date.hijri': 'هجري',
   'date.gregorian': 'ميلادي'
 };

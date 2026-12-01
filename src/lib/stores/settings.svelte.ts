@@ -34,6 +34,11 @@ export function setLocale(locale: Locale): void {
   applyLocale();
 }
 
+export function setOnboarded(onboarded: boolean): void {
+  settings.onboarded = onboarded;
+  saveStore(SETTINGS_KEY, SETTINGS_SCHEMA_VERSION, { ...settings });
+}
+
 /** Resolve the effective dark mode, honoring the system setting. */
 export function isDarkMode(theme: ThemeMode, systemDark: boolean): boolean {
   return theme === 'dark' || (theme === 'system' && systemDark);

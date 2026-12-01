@@ -206,6 +206,33 @@ export const en = {
     'A lightweight browser built for Muslims, with the Qur’an, Hadith, Adhkar, Salah times, Khatm planning, and productivity tools built in.',
   'settings.about.protocol': 'Core Working Protocol',
 
+  'nav.more': 'More',
+
+  'onboarding.title': 'Bismillah — Welcome to IMuslim Browser',
+  'onboarding.welcome.body':
+    'A privacy-first Islamic companion: the Qur’an, Hadith, Adhkar, prayer times, Khatm planning, and your projects — all kept on your own device.',
+  'onboarding.step': 'Step',
+  'onboarding.of': 'of',
+  'onboarding.back': 'Back',
+  'onboarding.next': 'Next',
+  'onboarding.skip': 'Skip setup',
+  'onboarding.begin': 'Bismillah — Begin',
+  'onboarding.language.title': 'Language & theme',
+  'onboarding.language.hint': 'Choose how IMuslim looks and reads. You can change these any time in Settings.',
+  'onboarding.location.title': 'Prayer location',
+  'onboarding.location.hint':
+    'Prayer times are computed for your location. Pick a city, or enter your own coordinates. You can change this later in Settings.',
+  'onboarding.location.custom': 'Custom coordinates',
+  'onboarding.location.label': 'City name',
+  'onboarding.location.lat': 'Latitude (-90 to 90)',
+  'onboarding.location.lon': 'Longitude (-180 to 180)',
+  'onboarding.location.utc': 'UTC offset (hours)',
+  'onboarding.location.invalid':
+    'Enter a valid latitude and longitude, or leave them empty to keep the default (Makkah).',
+  'settings.onboarding': 'First-time setup',
+  'onboarding.replay': 'Replay onboarding',
+  'onboarding.replay.desc': 'Show the three-step welcome tour again (language, theme, prayer location).',
+
   'date.hijri': 'Hijri',
   'date.gregorian': 'Gregorian'
 } as const;

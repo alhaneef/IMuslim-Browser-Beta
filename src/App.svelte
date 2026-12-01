@@ -16,8 +16,11 @@
   import Settings from './lib/apps/settings/Settings.svelte';
   import Todos from './lib/apps/todos/Todos.svelte';
   import Toaster from './lib/ui/Toaster.svelte';
+  import MobileNav from './lib/ui/MobileNav.svelte';
+  import Onboarding from './lib/apps/onboarding/Onboarding.svelte';
   import { currentRoute, navigate, onRouteChange, type RouteId } from './lib/core/router';
   import { t, type TranslationKey } from './lib/i18n/index.svelte';
+  import { settings } from './lib/stores/settings.svelte';
 
   let route = $state<RouteId>(currentRoute());
 
@@ -83,7 +86,7 @@
 <div class="flex min-h-screen bg-surface-0 text-ink-1">
   <nav
     aria-label="Primary"
-    class="flex w-14 shrink-0 flex-col items-center gap-1 border-e border-line-1 bg-surface-1 py-3"
+    class="hidden w-14 shrink-0 flex-col items-center gap-1 border-e border-line-1 bg-surface-1 py-3 md:flex"
   >
     <div
       class="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-accent text-sm font-semibold text-white"
@@ -107,10 +110,14 @@
       </button>
     {/each}
   </nav>
-  <main id="app-main" tabindex="-1" class="min-w-0 flex-1 outline-none">
+  <main id="app-main" tabindex="-1" class="min-w-0 flex-1 pb-20 outline-none md:pb-0">
     <Page />
   </main>
 </div>
+<MobileNav />
 <Toaster />
 <ReminderModal />
 <SalahMode />
+{#if !settings.onboarded}
+  <Onboarding />
+{/if}

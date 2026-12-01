@@ -8,9 +8,11 @@ export type Locale = 'en' | 'ar';
 export interface Settings {
   theme: ThemeMode;
   locale: Locale;
+  /** the first-time onboarding has been completed */
+  onboarded: boolean;
 }
 
-export const SETTINGS_DEFAULTS: Settings = { theme: 'system', locale: 'en' };
+export const SETTINGS_DEFAULTS: Settings = { theme: 'system', locale: 'en', onboarded: false };
 
 /** Strict validation on load; unknown values fall back to defaults (never crash). */
 export function normalizeSettings(input: unknown): Settings {
@@ -22,5 +24,6 @@ export function normalizeSettings(input: unknown): Settings {
       : SETTINGS_DEFAULTS.theme;
   const locale: Locale =
     raw['locale'] === 'ar' || raw['locale'] === 'en' ? raw['locale'] : SETTINGS_DEFAULTS.locale;
-  return { theme, locale };
+  const onboarded = raw['onboarded'] === true;
+  return { theme, locale, onboarded };
 }

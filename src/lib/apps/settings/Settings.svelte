@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon, { type IconName } from '../../ui/Icon.svelte';
   import { t } from '../../i18n/index.svelte';
-  import { setLocale, setTheme, settings } from '../../stores/settings.svelte';
+  import { setLocale, setOnboarded, setTheme, settings } from '../../stores/settings.svelte';
   import type { Locale, ThemeMode } from '../../stores/settings-schema';
 
   const THEME_OPTIONS: Array<{ value: ThemeMode; icon: IconName; label: Parameters<typeof t>[0] }> = [
@@ -89,6 +89,21 @@
           </button>
         {/each}
       </div>
+    </div>
+  </section>
+
+  <!-- First-time setup -->
+  <section class="mt-8" aria-labelledby="settings-onboarding">
+    <h2 id="settings-onboarding" class="text-base font-semibold">{t('settings.onboarding')}</h2>
+    <div class="mt-3 rounded-xl border border-line-1 bg-surface-1 p-4">
+      <p class="text-sm text-ink-2">{t('onboarding.replay.desc')}</p>
+      <button
+        type="button"
+        onclick={() => setOnboarded(false)}
+        class="mt-3 rounded-lg border border-line-1 px-3 py-2 text-sm text-ink-2 transition-colors duration-150 hover:bg-surface-2"
+      >
+        {t('onboarding.replay')}
+      </button>
     </div>
   </section>
 
