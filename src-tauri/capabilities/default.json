@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Least-privilege grants for the main application window: core defaults only (event system, window controls). OS-level capabilities (notifications, shell) are added per-feature with typed commands, never wholesale.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
