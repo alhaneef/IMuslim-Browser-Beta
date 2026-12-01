@@ -4,6 +4,10 @@
   import { t } from '../../i18n/index.svelte';
   import { settings } from '../../stores/settings.svelte';
   import { formatGregorian, formatHijri, toHijri } from '../../islamic/hijri';
+  import AyahWidget from './widgets/AyahWidget.svelte';
+  import HadithWidget from './widgets/HadithWidget.svelte';
+  import DhikrWidget from './widgets/DhikrWidget.svelte';
+  import SalahCountdownWidget from './widgets/SalahCountdownWidget.svelte';
 
   const now = $state(new Date());
 
@@ -23,23 +27,37 @@
   ];
 </script>
 
-<div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+<div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
   <h1 class="text-2xl font-semibold sm:text-3xl">{t('dashboard.title')}</h1>
 
-  <!-- Date card: Hijri first (SPEC Section 13.1) -->
-  <section
-    class="mt-6 rounded-xl border border-line-1 bg-surface-1 px-5 py-6 text-center sm:px-8"
-    aria-label={t('dashboard.today')}
-  >
-    <p class="text-sm text-ink-2">{weekdayLine}</p>
-    <p class="mt-2 font-semibold text-ink-1" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem)">
-      {hijriLine}
-    </p>
-    <p class="mt-1 text-sm text-ink-2">{gregorianLine}</p>
-    <p class="mt-3 inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-      {t('date.hijri')}
-    </p>
-  </section>
+  <!-- Date + salah row: Hijri first (SPEC Section 13.1) -->
+  <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <section
+      class="rounded-xl border border-line-1 bg-surface-1 px-5 py-6 text-center"
+      aria-label={t('dashboard.today')}
+    >
+      <p class="text-sm text-ink-2">{weekdayLine}</p>
+      <p class="mt-2 font-semibold text-ink-1" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem)">
+        {hijriLine}
+      </p>
+      <p class="mt-1 text-sm text-ink-2">{gregorianLine}</p>
+      <p class="mt-3 inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+        {t('date.hijri')}
+      </p>
+    </section>
+    <SalahCountdownWidget />
+  </div>
+
+  <!-- Sacred content row -->
+  <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+      <AyahWidget />
+    </div>
+    <DhikrWidget />
+    <div class="lg:col-span-2">
+      <HadithWidget />
+    </div>
+  </div>
 
   <!-- Applications launcher: lists shipped apps; grows as milestones land -->
   <section class="mt-8" aria-label={t('dashboard.launcher')}>

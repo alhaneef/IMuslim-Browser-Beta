@@ -22,6 +22,21 @@ export const en = {
   'dashboard.launcher': 'Applications',
   'dashboard.welcome':
     'A calm place for your day. Applications appear here as they are delivered in this beta.',
+  'dashboard.nextPrayer': 'Next prayer',
+  'dashboard.verseOfMoment': 'A verse for this moment',
+  'dashboard.hadithOfMoment': 'A hadith for this moment',
+  'dashboard.dhikrOfMoment': 'A dhikr for this moment',
+  'dashboard.refresh': 'Show another',
+  'dashboard.locationNote': 'Times are computed for Makkah until a location is set in Settings.',
+  'dashboard.loading': 'Loading…',
+  'dashboard.loadError': 'The dataset could not be loaded: its integrity check failed or the file is missing.',
+
+  'prayer.fajr': 'Fajr',
+  'prayer.sunrise': 'Sunrise',
+  'prayer.dhuhr': 'Dhuhr',
+  'prayer.asr': 'Asr',
+  'prayer.maghrib': 'Maghrib',
+  'prayer.isha': 'Isha',
 
   'settings.title': 'Settings',
   'settings.appearance': 'Appearance',
