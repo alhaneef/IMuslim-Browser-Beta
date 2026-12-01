@@ -7,7 +7,7 @@ import type { PrayerName, PrayerTimes } from './prayer-times';
 export const PRAYER_ORDER: PrayerName[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 /** Prayers that count as "salah" for Salah Mode (sunrise is informational). */
-export const SALAH_PRAYERS: PrayerName[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+export const SALAH_PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as const;
 
 export interface NextPrayer {
   name: PrayerName;
