@@ -61,3 +61,17 @@
     }
   }
 }
+
+/* Rendered markdown (Notes preview) - styled per UI/UX standard */
+.prose-notes h1 { font-size: 1.5rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.prose-notes h2 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.prose-notes h3, .prose-notes h4 { font-size: 1.1rem; font-weight: 600; margin: 0.875rem 0 0.5rem; }
+.prose-notes p { margin: 0.5rem 0; line-height: 1.7; }
+.prose-notes ul, .prose-notes ol { margin: 0.5rem 0; padding-inline-start: 1.5rem; }
+.prose-notes li { margin: 0.25rem 0; line-height: 1.6; }
+.prose-notes blockquote { border-inline-start: 3px solid var(--color-accent); padding-inline-start: 0.75rem; margin: 0.75rem 0; color: var(--color-ink-2); }
+.prose-notes code { background: var(--color-surface-2); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+.prose-notes pre { background: var(--color-surface-2); border-radius: 8px; padding: 0.75rem; overflow-x: auto; margin: 0.75rem 0; }
+.prose-notes pre code { background: none; padding: 0; }
+.prose-notes a { color: var(--color-accent); text-decoration: underline; }
+.prose-notes strong { font-weight: 600; }

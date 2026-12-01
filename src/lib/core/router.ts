@@ -12,6 +12,7 @@ export const ROUTES = [
   'salah',
   'khatm',
   'projects',
+  'todos',
   'notes',
   'search',
   'settings'

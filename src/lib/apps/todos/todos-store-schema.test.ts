@@ -57,11 +57,11 @@ describe('recurrence', () => {
 describe('today filter', () => {
   it('returns undone items due today or earlier', () => {
     const items = [
-      { ...makeTodo('today'), dueDate: '2026-12-01', done: false },
-      { ...makeTodo('overdue'), dueDate: '2026-11-30', done: false },
-      { ...makeTodo('future'), dueDate: '2026-12-05', done: false },
-      { ...makeTodo('done'), dueDate: '2026-12-01', done: true },
-      makeTodo('no date')
+      { ...makeTodo('today', 'none'), dueDate: '2026-12-01', done: false },
+      { ...makeTodo('overdue', 'none'), dueDate: '2026-11-30', done: false },
+      { ...makeTodo('future', 'none'), dueDate: '2026-12-05', done: false },
+      { ...makeTodo('done', 'none'), dueDate: '2026-12-01', done: true },
+      makeTodo('no date', 'none')
     ] as TodoItem[];
     const due = overdueOrToday(items, '2026-12-01');
     expect(due).toHaveLength(2);

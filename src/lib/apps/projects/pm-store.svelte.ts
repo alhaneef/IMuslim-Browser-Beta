@@ -90,6 +90,14 @@ export function addSubtask(projectId: string, taskId: string, title: string): vo
   persist();
 }
 
+export function setProjectNotes(id: string, notes: string): void {
+  const project = pmState.projects.find((p) => p.id === id);
+  if (project) {
+    project.notes = notes.slice(0, 5000);
+    persist();
+  }
+}
+
 /** Tasks due today (or earlier, not done) across all active projects. */
 export function tasksDueToday(now: Date = new Date()): Array<{ project: Project; task: Task }> {
   const today = now.toISOString().slice(0, 10);

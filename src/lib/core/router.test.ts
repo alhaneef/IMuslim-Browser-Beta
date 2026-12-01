@@ -19,6 +19,7 @@ describe('router', () => {
 
   it('validates route ids', () => {
     expect(isRouteId('dashboard')).toBe(true);
+    expect(isRouteId('todos')).toBe(true);
     expect(isRouteId('settings')).toBe(true);
     expect(isRouteId('evil')).toBe(false);
     expect(isRouteId('')).toBe(false);

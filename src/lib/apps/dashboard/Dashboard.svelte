@@ -27,6 +27,9 @@
     { id: 'hadith', icon: 'hadith', label: 'nav.hadith' },
     { id: 'adhkar', icon: 'adhkar', label: 'nav.adhkar' },
     { id: 'salah', icon: 'salah', label: 'nav.salah' },
+    { id: 'projects', icon: 'projects', label: 'nav.projects' },
+    { id: 'todos', icon: 'khatm', label: 'nav.todos' },
+    { id: 'notes', icon: 'notes', label: 'nav.notes' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 </script>

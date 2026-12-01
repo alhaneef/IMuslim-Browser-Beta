@@ -3,6 +3,8 @@
   import Dashboard from './lib/apps/dashboard/Dashboard.svelte';
   import Hadith from './lib/apps/hadith/Hadith.svelte';
   import Icon, { type IconName } from './lib/ui/Icon.svelte';
+  import Notes from './lib/apps/notes/Notes.svelte';
+  import Projects from './lib/apps/projects/Projects.svelte';
   import Quran from './lib/apps/quran/Quran.svelte';
   import Adhkar from './lib/apps/adhkar/Adhkar.svelte';
   import ReminderModal from './lib/apps/adhkar/ReminderModal.svelte';
@@ -10,6 +12,7 @@
   import Salah from './lib/apps/salah/Salah.svelte';
   import SalahMode from './lib/apps/salah/SalahMode.svelte';
   import Settings from './lib/apps/settings/Settings.svelte';
+  import Todos from './lib/apps/todos/Todos.svelte';
   import Toaster from './lib/ui/Toaster.svelte';
   import { currentRoute, navigate, onRouteChange, type RouteId } from './lib/core/router';
   import { t, type TranslationKey } from './lib/i18n/index.svelte';
@@ -29,6 +32,9 @@
     hadith: Hadith,
     adhkar: Adhkar,
     salah: Salah,
+    projects: Projects,
+    todos: Todos,
+    notes: Notes,
     settings: Settings
   };
 
@@ -38,6 +44,9 @@
     { id: 'hadith', icon: 'hadith', label: 'nav.hadith' },
     { id: 'adhkar', icon: 'adhkar', label: 'nav.adhkar' },
     { id: 'salah', icon: 'salah', label: 'nav.salah' },
+    { id: 'projects', icon: 'projects', label: 'nav.projects' },
+    { id: 'todos', icon: 'khatm', label: 'nav.todos' },
+    { id: 'notes', icon: 'notes', label: 'nav.notes' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 
