@@ -11,6 +11,7 @@
   import { startReminders } from './lib/apps/adhkar/reminder.svelte';
   import Salah from './lib/apps/salah/Salah.svelte';
   import SalahMode from './lib/apps/salah/SalahMode.svelte';
+  import Search from './lib/search/Search.svelte';
   import Settings from './lib/apps/settings/Settings.svelte';
   import Todos from './lib/apps/todos/Todos.svelte';
   import Toaster from './lib/ui/Toaster.svelte';
@@ -35,6 +36,7 @@
     projects: Projects,
     todos: Todos,
     notes: Notes,
+    search: Search,
     settings: Settings
   };
 
@@ -47,6 +49,7 @@
     { id: 'projects', icon: 'projects', label: 'nav.projects' },
     { id: 'todos', icon: 'khatm', label: 'nav.todos' },
     { id: 'notes', icon: 'notes', label: 'nav.notes' },
+    { id: 'search', icon: 'search', label: 'nav.search' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 

@@ -30,6 +30,7 @@
     { id: 'projects', icon: 'projects', label: 'nav.projects' },
     { id: 'todos', icon: 'khatm', label: 'nav.todos' },
     { id: 'notes', icon: 'notes', label: 'nav.notes' },
+    { id: 'search', icon: 'search', label: 'nav.search' },
     { id: 'settings', icon: 'settings', label: 'nav.settings' }
   ];
 </script>
