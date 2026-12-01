@@ -1,3 +1,4 @@
 f9a1eecefd98620d23d9c7ab2963b9ec9d355a824fb819e06a3cb56b76825dec  IMuslim-Browser-AlphaPreview-0.00001-linux-x64-portable
 11745a2427037a32f503bada7ab84f3a0f9ec990863c6a8c798c99caae93bf16  IMuslim-Browser-AlphaPreview-0.00001-macos-x64-portable
 a871c4cea3c76195bbbf9e8570d3136d2d704960b5f2122bb2e0e53512fd7df0  IMuslim-Browser-AlphaPreview-0.00001-windows-x64-portable.exe
+9b096b52682ae780b3979def17a2f00e4e54796108f20e9b997c5e9f4bd3f9ef  IMuslim-Browser-AlphaPreview-0.00001-android-arm64.apk

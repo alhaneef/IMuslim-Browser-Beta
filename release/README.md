@@ -2,52 +2,42 @@
 
 Bismillah Ar-Rahman Ar-Raheem. Astaghfirullaaha wa atoobu ilayh.
 
-This folder holds the consumable release artifacts. Alpha Preview 0.00001 was **built and signed locally** (not by CI): each artifact is a single-file executable embedding the complete application and its runtime (Node.js SEA), serving the app on `127.0.0.1` only and opening your browser. Every byte of the app is embedded; no network beyond the HTTPS allow-listed providers you choose to query in Search.
+This folder holds the **consumable artifacts** — each one is a finished installer / application file: download it, install or run it on the matching OS, and it works. No build steps, no other downloads, nothing else to do first.
 
-## Contents
+## Artifacts
 
-| File | Meaning |
+| File | Platform | What it is |
+| --- | --- | --- |
+| `IMuslim-Browser-AlphaPreview-0.00001-android-arm64.apk` | Android 7+ (arm64) | Standard Android application package, keystore-signed; sideload and open |
+| `IMuslim-Browser-AlphaPreview-0.00001-windows-x64-portable.exe` | Windows 10/11 x64 | Portable single-file application: double-click and the app opens in your browser; delete the file to remove it |
+| `IMuslim-Browser-AlphaPreview-0.00001-linux-x64-portable` | Linux x64 | Same portable application for Linux |
+| `IMuslim-Browser-AlphaPreview-0.00001-macos-x64-portable` | macOS (Intel; Apple Silicon via Rosetta) | Same portable application for macOS |
+
+Every portable file embeds the **complete application and its runtime** (~32 MB). On first run it serves the app on `127.0.0.1` (localhost only, first free port from 14210), prints the URL, and opens your default browser. `IMUSLIM_NO_OPEN=1` disables auto-open; `IMUSLIM_PORT` picks a fixed port. Nothing is written outside your browser's own localStorage.
+
+## Verify before installing (free signing)
+
+| Artifact | Signature |
 | --- | --- |
-| `IMuslim-Browser-AlphaPreview-0.00001-<os>-x64.part00/.part01` | The executable, split into parts (see Rejoin) |
-| `…linux-x64.sig`, `…windows-x64.exe.sig`, `…macos-x64.sig` | Ed25519 detached signatures over the rejoined executable |
-| `SHA256SUMS.txt` | SHA-256 checksums of the rejoined executables |
-| `IMuslimSign.pub` | Public key to verify the signatures |
-
-## Rejoin (one command per platform artifact)
-
-```sh
-cat IMuslim-Browser-AlphaPreview-0.00001-linux-x64.part* > IMuslim-Browser-AlphaPreview-0.00001-linux-x64
-chmod +x IMuslim-Browser-AlphaPreview-0.00001-linux-x64
-```
-
-(Do the same for the `-windows-x64.exe` and `-macos-x64` parts.) The rejoin is verified: the checksums of the rejoined files match `SHA256SUMS.txt` byte-for-byte.
-
-## Verify before running
+| Android APK | Real keystore signature (`apksigner`, RSA-2048; keystore committed as `imuslim-alpha.keystore` for a stable upgrade identity); Android verifies it at install automatically |
+| Portable executables | Ed25519 detached signature + SHA-256, verifiable with OpenSSL |
 
 ```sh
 sha256sum -c SHA256SUMS.txt
 openssl pkeyutl -verify -pubin -inkey IMuslimSign.pub -rawin \
-  -in IMuslim-Browser-AlphaPreview-0.00001-linux-x64 \
-  -sigfile IMuslim-Browser-AlphaPreview-0.00001-linux-x64.sig
+  -in IMuslim-Browser-AlphaPreview-0.00001-windows-x64-portable.exe \
+  -sigfile IMuslim-Browser-AlphaPreview-0.00001-windows-x64-portable.exe.sig
+# → "Signature Verified Successfully"
 ```
 
-`Verified OK` proves the artifact is exactly the signed build.
+APK self-verification with the build tools: `apksigner verify --print-certs IMuslim-Browser-AlphaPreview-0.00001-android-arm64.apk`. The keystore password is documented intentionally for this free alpha (`imuslim-alpha-00001`) so the signing identity stays stable across releases; a production identity would move to secrets.
 
-## Run
+## Honest notes
 
-```sh
-./IMuslim-Browser-AlphaPreview-0.00001-linux-x64        # Linux
-./IMuslim-Browser-AlphaPreview-0.00001-macos-x64        # macOS (right-click > Open if Gatekeeper asks)
-IMuslim-Browser-AlphaPreview-0.00001-windows-x64.exe    # Windows (double-click)
-```
-
-The app binds `127.0.0.1` (first free port from 14210), prints the URL, and opens your default browser. `IMUSLIM_NO_OPEN=1` disables auto-open; `IMUSLIM_PORT` picks a specific port. Nothing is written outside your browser's own localStorage; deleting the executable removes the app (data lives in the browser profile you used).
-
-## Free-signing scope (honest)
-
-- These artifacts: **Ed25519 detached signatures + SHA-256 checksums** — fully free, verifiable with OpenSSL against `IMuslimSign.pub`. Linux requires no OS-level signature; Windows/macOS binaries are not Authenticode/notarized (both require paid programs), so OS warnings are expected on first run.
-- The GitHub workflow channel additionally builds the native Tauri installers (NSIS exe with self-signed Authenticode, Android keystore-signed APK, macOS ad-hoc DMG) on runners, because this sandbox lacks WebKitGTK (no sudo) and the ~5 GB Android NDK exceeds local disk — stated plainly rather than pretended. iOS has no free device-install path at all.
+- Windows/macOS portable files carry the Ed25519 + SHA-256 signatures above, not Authenticode/notarization (paid programs) — SmartScreen/Gatekeeper may show a first-run notice ("More info → Run anyway" / right-click → Open).
+- Android warns about unknown developers for any sideloaded APK; the signature itself is a real install-time signature.
+- iOS has no free device-install path at all — stated plainly rather than pretended.
 
 ## What this Alpha Preview is
 
-The complete application as built on `main`: dashboard with Hijri date and live prayer countdown, Qur'an (6236 verified ayat), Hadith (Bukhari, Muslim, Nawawi, Hisn al-Muslim), Adhkar with reminders, Salah Mode, Khatm/Azm, Projects/Todos/Notes, and privacy-first IMuslim Search — all local-first, integrity-manifest-verified, XSS-hardened (DOM-proven). Astaghfirullaaha wa atoobu ilayh.
+The complete application as built on `main`: first-run onboarding (welcome, language/theme with live Arabic RTL, prayer location with city presets and custom coordinates), mobile bottom navigation, dashboard with Hijri date and live prayer countdown, Qur'an (6236 verified ayat), Hadith (Bukhari, Muslim, Nawawi, Hisn al-Muslim), Adhkar with reminders, Salah Mode, Khatm/Azm, Projects/Todos/Notes, and privacy-first IMuslim Search — all local-first, integrity-manifest-verified, XSS-hardened (DOM-proven). Astaghfirullaaha wa atoobu ilayh.
